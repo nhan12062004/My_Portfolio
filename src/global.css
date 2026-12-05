@@ -1,0 +1,20 @@
+/* Dùng chung cho mọi phong cách */
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+::view-transition-old(root) { z-index:1; } ::view-transition-new(root) { z-index:2; }
+body::after { content:''; display:block; height:68px; }
+
+.styleswitch { position:fixed; z-index:1000; left:50%; bottom:14px; transform:translateX(-50%); display:flex; align-items:center; gap:2px; padding:4px; border-radius:99px; background:#0a0a0a; border:1px solid rgba(255,255,255,.2); box-shadow:0 12px 32px rgba(0,0,0,.35); font:500 12px/1 'Space Mono',ui-monospace,monospace; }
+.styleswitch .ss-lbl { padding:0 10px 0 14px; color:#8a8a8a; text-transform:uppercase; letter-spacing:.1em; font-size:10px; }
+.styleswitch button { padding:9px 14px; border-radius:99px; color:#c4c4c4; background:transparent; border:0; cursor:pointer; transition:background .25s, color .25s; font:inherit; }
+.styleswitch button:hover { color:#fff; background:rgba(255,255,255,.12); }
+.styleswitch button.on { background:#fff; color:#0a0a0a; }
+.styleswitch button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+@media (max-width:560px) { .styleswitch .ss-lbl { display:none; } .styleswitch button { padding:9px 11px; } }
+
+/* nút sáng/tối dùng chung: hai biểu tượng xoay đổi chỗ */
+.mode { display:inline-grid; grid-auto-flow:column; align-items:center; justify-content:center; gap:8px; cursor:pointer; }
+.mode svg { grid-area:1/1; width:20px; height:20px; transition:transform .7s cubic-bezier(.34,1.56,.64,1), opacity .35s; }
+.mode span { grid-area:1/2; }
+html[data-mode='light'] .mode .moon { opacity:0; transform:rotate(-120deg) scale(.3); }
+html[data-mode='dark'] .mode .sun { opacity:0; transform:rotate(120deg) scale(.3); }
+.mode:hover svg { transform:rotate(18deg); }
