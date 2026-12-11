@@ -210,7 +210,6 @@ export function Palette({ open, setOpen }) {
     { l: 'go projects', h: 'Dự án', k: 'du an', run: () => nav('/projects') },
     { l: 'go contact', h: 'Liên hệ', k: 'lien he', run: () => nav('/contact') },
     { l: 'style brutal', h: 'Phong cách Brutal', k: 'phong cach', run: () => setStyle('brutal') },
-    { l: 'style luxe', h: 'Phong cách Luxe', k: 'phong cach', run: () => setStyle('luxe') },
     { l: 'style glass', h: 'Phong cách Glass', k: 'phong cach', run: () => setStyle('glass') },
     { l: 'theme dark', h: 'Chế độ tối', k: 'che do toi night', run: () => mode !== 'dark' && toggleMode() },
     { l: 'theme light', h: 'Chế độ sáng', k: 'che do sang day', run: () => mode !== 'light' && toggleMode() },

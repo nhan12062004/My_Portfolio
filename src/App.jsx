@@ -1,19 +1,12 @@
 import { useStyle } from './context/StyleContext.jsx'
-import StyleSwitcher from './components/StyleSwitcher.jsx'
 import BrutalDesign from './designs/brutal/Design.jsx'
-import LuxeDesign from './designs/luxe/Design.jsx'
-import CyberDesign from './designs/cyber/Design.jsx'
-import GlassDesign from './designs/glass/Design.jsx'
+// Đang ẩn Cyber và Glass (file vẫn còn trong src/designs/). Để bật lại: import Design, thêm vào `designs`,
+// thêm vào registry.js và index.html, rồi render lại <StyleSwitcher /> từ './components/StyleSwitcher.jsx'.
 
-const designs = { brutal: BrutalDesign, luxe: LuxeDesign, cyber: CyberDesign, glass: GlassDesign }
+const designs = { brutal: BrutalDesign }
 
 export default function App() {
   const { style } = useStyle()
   const Design = designs[style] || BrutalDesign
-  return (
-    <>
-      <Design key={style} />
-      <StyleSwitcher />
-    </>
-  )
+  return <Design key={style} />
 }

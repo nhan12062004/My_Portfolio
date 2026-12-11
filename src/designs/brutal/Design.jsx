@@ -1,5 +1,6 @@
 import { Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
+import emailjs from '@emailjs/browser'
 import { profile, education, experience, skills, certificates, projects } from '../../data.js'
 import ModeToggle from '../../components/ModeToggle.jsx'
 import useReveal from '../../hooks/useReveal.js'
@@ -28,61 +29,92 @@ function ProjectCard({ p, i }) {
   )
 }
 
+// Ảnh đại diện: đặt file vào public/avatar.jpg; chưa có ảnh thì hiện khung chữ viết tắt
+function Photo() {
+  const [ok, setOk] = useState(true)
+  return ok
+    ? <img src="/avatar.jpg" alt={profile.name} onError={() => setOk(false)} />
+    : <div className="br-ph" aria-label={profile.name}>CN</div>
+}
+
+// Đầu mỗi mục tóm tắt: tiêu đề + nút sang trang chi tiết
+function SecHead({ tag, to, children }) {
+  return (
+    <div className="br-sechead">
+      <Head tag={tag}>{children}</Head>
+      <Link to={to} className="br-btn sm reveal">Xem chi tiết →</Link>
+    </div>
+  )
+}
+
 function Home() {
+  const current = experience[0]
   return (
     <>
       <section className="br-hero">
         <div className="br-card br-name" data-cur="NHÚN">
           <span className="br-sticker s1">Xin chào, tôi là</span>
           <h1 aria-label="Nguyễn Đức Chính Nhân"><Split text="Nguyễn Đức" delay={0.15} /><br /><mark><Split text="Chính Nhân" delay={0.45} /></mark></h1>
-          <span className="br-sticker s2">Fullstack Dev ✦</span>
-        </div>
-        <div className="br-side">
-          <div className="br-card br-intro"><p>{profile.intro}</p></div>
+          <p className="br-role">{profile.role}</p>
+          <p className="br-bio">{profile.intro}</p>
           <div className="br-actions">
             <Link to="/projects" className="br-btn pri">Xem dự án →</Link>
             <Link to="/contact" className="br-btn">Liên hệ</Link>
           </div>
+          <span className="br-sticker s2">Fullstack Dev ✦</span>
         </div>
+        <figure className="br-card br-photo" data-cur="HI!">
+          <Photo />
+          <figcaption>{profile.location}</figcaption>
+        </figure>
       </section>
 
       <Tape items={allSkills} />
 
       <section className="br-sec">
-        <div className="br-stats">
-          {[[projects.length, 0, '', 'Dự án'], [allSkills.length, 0, '+', 'Công nghệ'], [experience.length, 0, '', 'Nơi làm việc'], [2026, 2018, '', 'Tốt nghiệp']].map(([n, f, s, l], i) => (
-            <div key={l} data-tilt className={'br-stat b' + i + ' reveal'} style={{ '--rd': `${i * 80}ms`, '--r': i % 2 ? '2deg' : '-2deg' }}>
-              <b><CountUp to={n} from={f} suffix={s} /></b><span>{l}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="br-sec">
-        <Head tag="04">Chuyên môn</Head>
+        <SecHead tag="01" to="/about">About</SecHead>
         <div className="br-blocks">
-          {skills.map((s, i) => (
-            <div key={s.group} data-tilt className={'br-block b' + (i % 4) + ' reveal'} style={{ '--rd': `${i * 70}ms`, '--r': i % 2 ? '2deg' : '-2deg' }}>
-              <span className="br-num">0{i + 1}</span>
-              <h3>{s.group}</h3>
-              <p>{s.items.slice(0, 6).join(' · ')}</p>
-            </div>
+          <Link to="/about" data-tilt className="br-block link b0 reveal" style={{ '--r': '-1.5deg' }}>
+            <span className="br-num">Học vấn</span>
+            <h3>{education.degree}</h3>
+            <p>{education.school} · {education.period}</p>
+          </Link>
+          <Link to="/about" data-tilt className="br-block link b1 reveal" style={{ '--rd': '80ms', '--r': '1.5deg' }}>
+            <span className="br-num">Kinh nghiệm</span>
+            <h3>{current.role}</h3>
+            <p>{current.company} · {current.period}</p>
+          </Link>
+          <Link to="/about" data-tilt className="br-block link b2 reveal" style={{ '--rd': '160ms', '--r': '-1.5deg' }}>
+            <span className="br-num">Kỹ năng</span>
+            <h3>{allSkills.length}+ công nghệ</h3>
+            <div className="br-chips dark">{allSkills.slice(0, 6).map((x) => <span key={x}>{x}</span>)}</div>
+          </Link>
+        </div>
+      </section>
+
+      <section className="br-sec">
+        <SecHead tag="02" to="/projects">Projects</SecHead>
+        <div className="br-blocks">
+          {projects.slice(0, 3).map((pr, i) => (
+            <Link key={pr.name} to="/projects" data-tilt className={'br-block link b' + (i % 4) + ' reveal'} style={{ '--rd': `${i * 80}ms`, '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
+              <span className="br-num">{pr.period}</span>
+              <h3>{pr.name}</h3>
+              <p className="br-clamp">{pr.desc}</p>
+              <div className="br-chips dark">{pr.tech.slice(0, 3).map((t) => <span key={t}>{t}</span>)}</div>
+            </Link>
           ))}
         </div>
       </section>
 
       <section className="br-sec">
-        <Head tag="03">Dự án mới</Head>
-        <div className="br-grid">{projects.slice(0, 3).map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
-        <Link to="/projects" className="br-btn reveal" style={{ marginTop: 28 }}>Xem tất cả →</Link>
-      </section>
-
-      <Tape items={['LET’S WORK TOGETHER', 'HIRE ME', 'SECURE BY DESIGN', 'FULLSTACK', 'WEB & MOBILE']} rev />
-
-      <section className="br-sec">
-        <div className="br-card br-cta reveal">
-          <h2>Cùng làm điều gì đó <mark>chất</mark> nhé!</h2>
-          <Link to="/contact" className="br-btn pri big">Nhắn cho tôi ↗</Link>
+        <SecHead tag="03" to="/contact">Contact</SecHead>
+        <div className="br-blocks">
+          {[['Email', profile.email], ['Điện thoại', profile.phone], ['Địa chỉ', profile.location]].map(([l, t], i) => (
+            <Link key={l} to="/contact" data-tilt className={'br-block link b' + ((i + 1) % 4) + ' reveal'} style={{ '--rd': `${i * 80}ms`, '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
+              <span className="br-num">{l}</span>
+              <h3>{t}</h3>
+            </Link>
+          ))}
         </div>
       </section>
     </>
@@ -133,20 +165,55 @@ function Projects() {
 }
 
 function Contact() {
-  const rows = [['Điện thoại', profile.phone, `tel:${profile.phone}`], ['GitHub', 'github.com/nhan12062004', profile.github], ['Website', 'nguyenducchinhnhan.id.vn', profile.website], ['Địa chỉ', profile.location]]
+  const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
+  const [status, setStatus] = useState('idle') // idle | sending | ok | error
+  const set = (k) => (e) => { setF((v) => ({ ...v, [k]: e.target.value })); setStatus('idle') }
+  // Gửi qua EmailJS (dùng Gmail của chủ site); các mã cấu hình nằm trong file .env
+  const submit = async (e) => {
+    e.preventDefault()
+    const { VITE_EMAILJS_SERVICE_ID: sv, VITE_EMAILJS_TEMPLATE_ID: tp, VITE_EMAILJS_PUBLIC_KEY: pk } = import.meta.env
+    if (!sv || !tp || !pk) { setStatus('error'); return }
+    setStatus('sending')
+    try {
+      await emailjs.send(sv, tp, { name: f.name, email: f.email, from_name: f.name, from_email: f.email, subject: f.subject || 'Liên hệ từ portfolio', message: f.message }, { publicKey: pk })
+      setStatus('ok')
+      setF({ name: '', email: '', subject: '', message: '' })
+    } catch { setStatus('error') }
+  }
+  const info = [
+    ['Email', profile.email, `mailto:${profile.email}`],
+    ['Điện thoại', profile.phone, `tel:${profile.phone}`],
+    ['GitHub', 'github.com/nhan12062004', profile.github],
+    ['Website', 'nguyenducchinhnhan.id.vn', profile.website],
+    ['Địa chỉ', profile.location],
+  ]
   return (
     <div className="br-page">
       <h1 className="br-title" aria-label="Say hello!"><Split text="Say" /> <mark><Split text="hello!" delay={0.15} /></mark></h1>
-      <p className="br-lead">Bạn có dự án hoặc cơ hội hợp tác? Hãy liên hệ với tôi.</p>
-      <a href={`mailto:${profile.email}`} data-cur="GỬI" data-confetti className="br-card br-mail reveal"><span>Email</span><b>{profile.email}</b><i>↗</i></a>
-      <div className="br-blocks" style={{ marginTop: 28, gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))' }}>
-        {rows.map(([l, t, h], i) => {
-          const inner = <><span className="br-num">{l}</span><h3>{t}</h3></>
-          return h
-            ? <a key={l} href={h} target="_blank" rel="noreferrer" className={'br-block link b' + (i % 4) + ' reveal'}>{inner}</a>
-            : <div key={l} className={'br-block b' + (i % 4) + ' reveal'}>{inner}</div>
-        })}
-      </div>
+      <p className="br-lead">Bạn có dự án hoặc cơ hội hợp tác? Hãy điền form bên dưới, tôi sẽ phản hồi sớm.</p>
+
+      <form className="br-card br-form reveal" onSubmit={submit}>
+        <div className="br-row">
+          <label>Họ và tên<input required value={f.name} onChange={set('name')} autoComplete="name" placeholder="Nguyễn Văn A" /></label>
+          <label>Email<input required type="email" value={f.email} onChange={set('email')} autoComplete="email" placeholder="ban@example.com" /></label>
+        </div>
+        <label>Chủ đề<input value={f.subject} onChange={set('subject')} placeholder="Hợp tác dự án, tuyển dụng…" /></label>
+        <label>Nội dung<textarea required rows={6} value={f.message} onChange={set('message')} placeholder="Bạn muốn trao đổi điều gì?" /></label>
+        <div className="br-form-foot">
+          <button type="submit" className="br-btn pri big" disabled={status === 'sending'}>{status === 'sending' ? 'Đang gửi…' : 'Gửi tin nhắn ↗'}</button>
+          {status === 'ok' && <span className="br-sent" role="status">Đã gửi! Cảm ơn bạn, tôi sẽ phản hồi sớm.</span>}
+          {status === 'error' && <span className="br-sent err" role="alert">Gửi chưa được. Bạn thử lại hoặc email trực tiếp cho tôi nhé.</span>}
+        </div>
+      </form>
+
+      <ul className="br-info reveal">
+        {info.map(([l, t, h]) => (
+          <li key={l}>
+            <span>{l}</span>
+            {h ? <a href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer">{t}</a> : <b>{t}</b>}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
