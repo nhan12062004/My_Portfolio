@@ -1,10 +1,10 @@
-// Danh sách phong cách thiết kế; mỗi phong cách có một bảng màu sáng và một bảng màu tối
+// List of design styles; each style has one light and one dark palette
 export const styles = [
   { id: 'brutal', label: 'Brutal', themes: [
     { id: 'bwhite', mode: 'light', color: '#fffdf4' },
     { id: 'bblack', mode: 'dark', color: '#121212' },
   ] },
-  // Đang ẩn:
+  // Currently hidden:
   // { id: 'cyber', label: 'Cyber', themes: [
   //   { id: 'cyday', mode: 'light', color: '#eef4fa' },
   //   { id: 'cynight', mode: 'dark', color: '#05080f' },

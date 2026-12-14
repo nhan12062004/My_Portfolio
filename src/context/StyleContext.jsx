@@ -5,7 +5,7 @@ import { byId, themeFor } from '../designs/registry.js'
 const Ctx = createContext(null)
 export const useStyle = () => useContext(Ctx)
 
-// Chạy một cập nhật state bên trong View Transition: vòng tròn loang ra từ nút được bấm
+// Runs a state update inside a View Transition: a circle spreads out from the clicked button
 function run(update, ev) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!document.startViewTransition || reduce) return update()
@@ -28,7 +28,7 @@ export function StyleProvider({ children }) {
   const [mode, setModeState] = useState(() => (document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light'))
   const theme = themeFor(style, mode)
 
-  // đặt thuộc tính lên <html> ngay trong lúc commit để View Transition chụp đúng trạng thái mới
+  // set attributes on <html> during commit so the View Transition captures the new state
   useLayoutEffect(() => {
     const h = document.documentElement
     h.dataset.style = style

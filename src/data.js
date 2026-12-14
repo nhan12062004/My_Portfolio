@@ -3,69 +3,71 @@ export const profile = {
   role: 'Fullstack Developer (Web & Mobile)',
   email: 'nhanmit120604@gmail.com',
   phone: '0328104037',
-  location: 'Đống Đa, Hà Nội',
+  location: 'Dong Da, Hanoi, Vietnam',
   github: 'https://github.com/nhan12062004',
   website: 'https://nguyenducchinhnhan.id.vn/',
   intro:
-    'Kỹ sư An toàn thông tin chuyển hướng sang phát triển Fullstack. Xây dựng ứng dụng web và mobile với React, React Native, Node.js; luôn đặt bảo mật ngay từ kiến trúc.',
+    'Information Security engineer turned Fullstack developer. I build web and mobile apps with React, React Native and Node.js, with security designed in from the architecture up.',
 }
 
+export const roles = ['Fullstack Developer', 'Security-minded engineer', 'React & Node.js builder', 'Mobile app maker']
+
 export const education = {
-  school: 'Đại học Kinh tế – Kỹ thuật Công nghiệp',
+  school: 'University of Economics – Technology for Industries',
   period: '2022 – 2026',
-  degree: 'Kỹ sư An toàn thông tin',
+  degree: 'Engineer in Information Security',
   points: [
-    'Nền tảng vững về an toàn mạng, bảo mật hệ thống, bảo mật ứng dụng Web, mật mã học và phát triển phần mềm.',
-    'Chuyên sâu xác thực, phân quyền truy cập, bảo vệ dữ liệu và áp dụng Secure Coding vào kiến trúc ứng dụng.',
-    'Thực hiện các bài lab chuyên ngành về phòng ngừa tấn công và xử lý an toàn dữ liệu tầng ứng dụng.',
+    'Solid foundation in network security, system security, web application security, cryptography and software development.',
+    'Focused on authentication, access control, data protection and applying Secure Coding to application architecture.',
+    'Completed specialized labs on attack prevention and safe data handling at the application layer.',
   ],
 }
 
 export const experience = [
   {
-    company: 'Công ty TNHH Thương mại dịch vụ và Đầu tư Phát triển Công Nghệ Việt',
+    company: 'Viet Technology Development Investment, Trading & Services Co., Ltd',
     role: 'Intern Fullstack Developer',
-    period: '01/2026 – Hiện tại',
+    period: '01/2026 – Present',
     points: [
-      'Fitly App: ứng dụng mobile iOS/Android với React Native, Expo, TypeScript; đồng bộ dữ liệu thời gian thực, xác thực & phân quyền an toàn.',
-      'Fitly Website: nền tảng fitness với React, Node.js, Express, Supabase/PostgreSQL, AI Coach; cấu hình Row Level Security.',
-      'TaskList Website: quản lý công việc với REST API, JWT, Telegram Bot và AI.',
+      'Fitly App: iOS/Android mobile app with React Native, Expo and TypeScript; real-time data sync, secure authentication & authorization.',
+      'Fitly Website: fitness platform with React, Node.js, Express, Supabase/PostgreSQL and an AI Coach; configured Row Level Security.',
+      'TaskList Website: task management with a REST API, JWT, a Telegram Bot and AI.',
     ],
   },
   {
-    company: 'Công ty TNHH Uncommon',
-    role: 'Nhân viên sản xuất & thiết kế sản phẩm da',
+    company: 'Uncommon Co., Ltd',
+    role: 'Leather Goods Production & Design Staff',
     period: '11/2023 – 02/2025',
-    points: ['Hoàn thiện sản phẩm da cho thương hiệu Noteworthy theo tiêu chuẩn chất lượng khắt khe.'],
+    points: ['Finished leather products for the Noteworthy brand to strict quality standards.'],
   },
   {
     company: 'Overa Group',
     role: 'Research and Development (R&D)',
     period: '03/2023 – 08/2023',
-    points: ['Phân tích số liệu, xu hướng và phản hồi người dùng trên Etsy để đề xuất tối ưu sản phẩm.'],
+    points: ['Analyzed data, trends and customer feedback on Etsy to propose product improvements.'],
   },
 ]
 
 export const skills = [
-  { group: 'Lập trình Full-stack', items: ['React.js', 'React Native', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'PHP', 'RESTful API', 'Expo'] },
-  { group: 'Cơ sở dữ liệu & Công cụ', items: ['PostgreSQL', 'MySQL', 'Supabase', 'Git', 'GitHub', 'Docker', 'Postman'] },
-  { group: 'An toàn ứng dụng', items: ['Authentication', 'Authorization', 'JWT', 'Input Validation', 'Password Hashing', 'Row Level Security', 'Prepared Statements'] },
-  { group: 'Linux & Môi trường', items: ['Ubuntu', 'Linux', 'Docker container', 'Máy ảo'] },
+  { group: 'Full-stack Development', items: ['React.js', 'React Native', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'PHP', 'RESTful API', 'Expo'] },
+  { group: 'Databases & Tools', items: ['PostgreSQL', 'MySQL', 'Supabase', 'Git', 'GitHub', 'Docker', 'Postman'] },
+  { group: 'Application Security', items: ['Authentication', 'Authorization', 'JWT', 'Input Validation', 'Password Hashing', 'Row Level Security', 'Prepared Statements'] },
+  { group: 'Linux & Environments', items: ['Ubuntu', 'Linux', 'Docker container', 'Virtual machines'] },
 ]
 
-export const certificates = [{ name: 'Chứng chỉ mạng Draytek', year: '2026' }]
+export const certificates = [{ name: 'Draytek Networking Certificate', year: '2026' }]
 
 export const projects = [
   {
     name: 'Fitly App',
-    period: '08/2026 – Hiện tại',
-    desc: 'Ứng dụng di động đa nền tảng iOS/Android cho tập luyện và dinh dưỡng, tích hợp backend/API, xác thực an toàn và bảo vệ dữ liệu người dùng.',
+    period: '08/2026 – Present',
+    desc: 'Cross-platform iOS/Android mobile app for workouts and nutrition, with backend/API integration, secure authentication and user data protection.',
     tech: ['React Native', 'Expo', 'TypeScript'],
   },
   {
     name: 'Fitly Website',
     period: '05/2026 – 07/2026',
-    desc: 'Trợ lý cá nhân Fitness & Gym: Workout, Diet Plan, theo dõi tiến độ và AI Coach.',
+    desc: 'Personal Fitness & Gym assistant: workouts, diet plans, progress tracking and an AI Coach.',
     tech: ['React', 'TypeScript', 'Node.js', 'Express', 'Supabase'],
     github: 'https://github.com/nhan12062004/Fitly',
     live: 'https://trend-fit.vercel.app/',
@@ -73,21 +75,21 @@ export const projects = [
   {
     name: 'TaskList Website',
     period: '01/2026 – 03/2026',
-    desc: 'Sổ tay cá nhân: quản lý task/dự án/nhãn, REST API, JWT, tích hợp AI Groq và Telegram Bot thông báo tự động.',
+    desc: 'Personal notebook: manage tasks/projects/labels, REST API, JWT, with Groq AI and automatic Telegram Bot notifications.',
     tech: ['React', 'Node.js', 'Express', 'MySQL'],
     github: 'https://github.com/nhan12062004/TaskList',
   },
   {
     name: 'E-commerce',
     period: '05/2025 – 07/2025',
-    desc: 'Website thương mại điện tử: đăng ký/đăng nhập, sản phẩm, giỏ hàng, đặt hàng, trang quản trị; dùng prepared statement và mã hóa mật khẩu.',
+    desc: 'E-commerce website: sign up/login, products, cart, checkout and an admin dashboard; uses prepared statements and password hashing.',
     tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/nhan12062004/E-commerce',
   },
   {
-    name: 'Lab kiểm thử xâm nhập',
+    name: 'Penetration Testing Lab',
     period: '03/2026 – 04/2026',
-    desc: 'Dựng lab Kali Linux và Windows 10 trên VMware trong môi trường cách ly để thực hành thu thập thông tin và kiểm thử hệ thống.',
+    desc: 'Built a Kali Linux and Windows 10 lab on VMware in an isolated environment to practice information gathering and system testing.',
     tech: ['VMware', 'Kali Linux', 'Windows 10', 'Metasploit'],
   },
 ]

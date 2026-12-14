@@ -1,4 +1,4 @@
-/* Dùng chung cho mọi phong cách */
+/* Shared by every style */
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
 ::view-transition-old(root) { z-index:1; } ::view-transition-new(root) { z-index:2; }
 
@@ -10,7 +10,7 @@
 .styleswitch button:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 @media (max-width:560px) { .styleswitch .ss-lbl { display:none; } .styleswitch button { padding:9px 11px; } }
 
-/* nút sáng/tối dùng chung: hai biểu tượng xoay đổi chỗ */
+/* shared light/dark button: two icons rotate and swap */
 .mode { display:inline-grid; grid-auto-flow:column; align-items:center; justify-content:center; gap:8px; cursor:pointer; }
 .mode svg { grid-area:1/1; width:20px; height:20px; transition:transform .7s cubic-bezier(.34,1.56,.64,1), opacity .35s; }
 .mode span { grid-area:1/2; }

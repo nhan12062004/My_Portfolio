@@ -1,10 +1,10 @@
 import { Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { profile, education, experience, skills, certificates, projects } from '../../data.js'
+import { profile, roles, education, experience, skills, certificates, projects } from '../../data.js'
 import ModeToggle from '../../components/ModeToggle.jsx'
 import useReveal from '../../hooks/useReveal.js'
-import { Boot, Wipe, Split, CountUp, Tape, Shapes, useFX } from './effects.jsx'
+import { Boot, Wipe, Split, CountUp, Tape, Shapes, ScrollBar, Typer, SpinBadge, ToTop, CopyBtn, useFX } from './effects.jsx'
 import './brutal.css'
 
 const nav = [['/', 'Home'], ['/about', 'About'], ['/projects', 'Projects'], ['/contact', 'Contact']]
@@ -16,7 +16,7 @@ function Head({ children, tag }) {
 
 function ProjectCard({ p, i }) {
   return (
-    <article data-tilt data-cur="XEM" className={'br-card br-proj c' + (i % 4) + ' reveal'} style={{ '--rd': `${(i % 3) * 80}ms`, '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
+    <article data-tilt data-cur="VIEW" className={'br-card br-proj c' + (i % 4) + ' reveal'} style={{ '--rd': `${(i % 3) * 80}ms`, '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
       <div className="br-proj-top"><span>#{String(i + 1).padStart(2, '0')}</span><span>{p.period}</span></div>
       <h3>{p.name}</h3>
       <p>{p.desc}</p>
@@ -29,7 +29,7 @@ function ProjectCard({ p, i }) {
   )
 }
 
-// Ảnh đại diện: đặt file vào public/avatar.jpg; chưa có ảnh thì hiện khung chữ viết tắt
+// Avatar: put the file at public/avatar.jpg; without it, an initials placeholder is shown
 function Photo() {
   const [ok, setOk] = useState(true)
   return ok
@@ -37,12 +37,12 @@ function Photo() {
     : <div className="br-ph" aria-label={profile.name}>CN</div>
 }
 
-// Đầu mỗi mục tóm tắt: tiêu đề + nút sang trang chi tiết
+// Header of each summary section: title + button to the detail page
 function SecHead({ tag, to, children }) {
   return (
     <div className="br-sechead">
       <Head tag={tag}>{children}</Head>
-      <Link to={to} className="br-btn sm reveal">Xem chi tiết →</Link>
+      <Link to={to} className="br-btn sm reveal">View details →</Link>
     </div>
   )
 }
@@ -52,41 +52,56 @@ function Home() {
   return (
     <>
       <section className="br-hero">
-        <div className="br-card br-name" data-cur="NHÚN">
-          <span className="br-sticker s1">Xin chào, tôi là</span>
+        <div className="br-card br-name" data-cur="BOING">
+          <span className="br-sticker s1">Hi, I'm</span>
           <h1 aria-label="Nguyễn Đức Chính Nhân"><Split text="Nguyễn Đức" delay={0.15} /><br /><mark><Split text="Chính Nhân" delay={0.45} /></mark></h1>
-          <p className="br-role">{profile.role}</p>
+          <span className="br-avail"><i />Open to work · 2026</span>
+          <p className="br-role"><Typer words={roles} /></p>
           <p className="br-bio">{profile.intro}</p>
           <div className="br-actions">
-            <Link to="/projects" className="br-btn pri">Xem dự án →</Link>
-            <Link to="/contact" className="br-btn">Liên hệ</Link>
+            <Link to="/projects" className="br-btn pri">View projects →</Link>
+            <Link to="/contact" className="br-btn">Contact me</Link>
           </div>
           <span className="br-sticker s2">Fullstack Dev ✦</span>
         </div>
-        <figure className="br-card br-photo" data-cur="HI!">
+        <figure className="br-card br-photo" data-cur="HI!" data-tilt>
           <Photo />
+          <SpinBadge text="FULLSTACK ✱ SECURE BY DESIGN ✱ HIRE ME ✱ " center="✦" />
           <figcaption>{profile.location}</figcaption>
         </figure>
       </section>
 
       <Tape items={allSkills} />
 
+      <section className="br-stats">
+        {[
+          [projects.length, '', 'Projects built'],
+          [allSkills.length, '+', 'Technologies'],
+          [experience.length, '', 'Roles so far'],
+          [certificates.length + 1, '', 'Degree & certs'],
+        ].map(([n, sfx, l], i) => (
+          <div key={l} data-tilt className={'br-stat b' + i + ' reveal'} style={{ '--rd': `${i * 80}ms`, '--r': i % 2 ? '2deg' : '-2deg' }}>
+            <b><CountUp to={n} suffix={sfx} /></b><span>{l}</span>
+          </div>
+        ))}
+      </section>
+
       <section className="br-sec">
         <SecHead tag="01" to="/about">About</SecHead>
         <div className="br-blocks">
           <Link to="/about" data-tilt className="br-block link b0 reveal" style={{ '--r': '-1.5deg' }}>
-            <span className="br-num">Học vấn</span>
+            <span className="br-num">Education</span>
             <h3>{education.degree}</h3>
             <p>{education.school} · {education.period}</p>
           </Link>
           <Link to="/about" data-tilt className="br-block link b1 reveal" style={{ '--rd': '80ms', '--r': '1.5deg' }}>
-            <span className="br-num">Kinh nghiệm</span>
+            <span className="br-num">Experience</span>
             <h3>{current.role}</h3>
             <p>{current.company} · {current.period}</p>
           </Link>
           <Link to="/about" data-tilt className="br-block link b2 reveal" style={{ '--rd': '160ms', '--r': '-1.5deg' }}>
-            <span className="br-num">Kỹ năng</span>
-            <h3>{allSkills.length}+ công nghệ</h3>
+            <span className="br-num">Skills</span>
+            <h3>{allSkills.length}+ technologies</h3>
             <div className="br-chips dark">{allSkills.slice(0, 6).map((x) => <span key={x}>{x}</span>)}</div>
           </Link>
         </div>
@@ -109,7 +124,7 @@ function Home() {
       <section className="br-sec">
         <SecHead tag="03" to="/contact">Contact</SecHead>
         <div className="br-blocks">
-          {[['Email', profile.email], ['Điện thoại', profile.phone], ['Địa chỉ', profile.location]].map(([l, t], i) => (
+          {[['Email', profile.email], ['Phone', profile.phone], ['Location', profile.location]].map(([l, t], i) => (
             <Link key={l} to="/contact" data-tilt className={'br-block link b' + ((i + 1) % 4) + ' reveal'} style={{ '--rd': `${i * 80}ms`, '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
               <span className="br-num">{l}</span>
               <h3>{t}</h3>
@@ -117,11 +132,23 @@ function Home() {
           ))}
         </div>
       </section>
+
+      <Tape rev items={['Secure by design', 'Clean code', 'Pixel perfect', 'Ship it', 'Always learning']} />
+
+      <section className="br-sec">
+        <div className="br-card br-cta reveal" style={{ '--r': '-1.5deg' }} data-cur="LET'S GO">
+          <h2>Got an idea? Let's <mark>build it</mark> together.</h2>
+          <div className="br-actions">
+            <Link to="/contact" className="br-btn big">Start a conversation ↗</Link>
+            <CopyBtn text={profile.email} className="br-btn big pri">Copy my email</CopyBtn>
+          </div>
+        </div>
+      </section>
     </>
   )
 }
 
-// Khai báo ngoài About để không bị tạo lại (mount lại) mỗi lần render → giữ được trạng thái hiện (data-in)
+// Declared outside About so it isn't re-created (remounted) on every render → keeps the reveal state (data-in)
 const Entry = ({ t, sub, when, pts, c }) => (
   <div className={'br-card br-entry reveal b' + c} style={{ '--r': c % 2 ? '1deg' : '-1deg' }}>
     <span className="br-when">{when}</span>
@@ -135,11 +162,11 @@ function About() {
     <div className="br-page">
       <h1 className="br-title" aria-label="About me"><mark><Split text="About" /></mark> <Split text="me" delay={0.2} /></h1>
       <p className="br-lead">{profile.intro}</p>
-      <Head>Học vấn</Head>
+      <Head>Education</Head>
       <Entry t={education.school} sub={education.degree} when={education.period} pts={education.points} c={0} />
-      <Head>Kinh nghiệm</Head>
+      <Head>Experience</Head>
       <div className="br-stack">{experience.map((e, i) => <Entry key={e.company} t={e.company} sub={e.role} when={e.period} pts={e.points} c={i + 1} />)}</div>
-      <Head>Kỹ năng</Head>
+      <Head>Skills</Head>
       <div className="br-blocks">
         {skills.map((s, i) => (
           <div key={s.group} className={'br-block b' + (i % 4) + ' reveal'} style={{ '--r': i % 2 ? '1.5deg' : '-1.5deg' }}>
@@ -148,18 +175,25 @@ function About() {
           </div>
         ))}
       </div>
-      <Head>Chứng chỉ</Head>
+      <Head>Certificates</Head>
       {certificates.map((c) => <div key={c.name} className="br-card br-cert reveal"><b>{c.name}</b><span>{c.year}</span></div>)}
     </div>
   )
 }
 
 function Projects() {
+  const tags = ['All', 'React', 'Node.js', 'TypeScript', 'PHP', 'MySQL']
+  const [tag, setTag] = useState('All')
+  const list = tag === 'All' ? projects : projects.filter((p) => p.tech.includes(tag))
   return (
     <div className="br-page">
       <h1 className="br-title" aria-label="My projects"><Split text="My" /> <mark><Split text="projects" delay={0.15} /></mark></h1>
-      <p className="br-lead">{projects.length} dự án — rê chuột vào thẻ để thấy chúng "nhún" lên.</p>
-      <div className="br-grid" style={{ marginTop: 36 }}>{projects.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
+      <p className="br-lead">{projects.length} projects — hover a card to watch it bounce.</p>
+      <div className="br-filter" role="group" aria-label="Filter projects by technology">
+        {tags.map((t) => <button key={t} type="button" className={'br-btn sm' + (t === tag ? ' pri' : '')} aria-pressed={t === tag} onClick={() => setTag(t)}>{t}</button>)}
+      </div>
+      <div className="br-grid" key={tag}>{list.map((p, i) => <ProjectCard key={p.name} p={p} i={i} />)}</div>
+      {list.length === 0 && <p className="br-lead">Nothing here yet — try another filter.</p>}
     </div>
   )
 }
@@ -168,43 +202,47 @@ function Contact() {
   const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | ok | error
   const set = (k) => (e) => { setF((v) => ({ ...v, [k]: e.target.value })); setStatus('idle') }
-  // Gửi qua EmailJS (dùng Gmail của chủ site); các mã cấu hình nằm trong file .env
+  // Sent via EmailJS (using the site owner's Gmail); config keys live in the .env file
   const submit = async (e) => {
     e.preventDefault()
     const { VITE_EMAILJS_SERVICE_ID: sv, VITE_EMAILJS_TEMPLATE_ID: tp, VITE_EMAILJS_PUBLIC_KEY: pk } = import.meta.env
     if (!sv || !tp || !pk) { setStatus('error'); return }
     setStatus('sending')
     try {
-      await emailjs.send(sv, tp, { name: f.name, email: f.email, from_name: f.name, from_email: f.email, subject: f.subject || 'Liên hệ từ portfolio', message: f.message }, { publicKey: pk })
+      await emailjs.send(sv, tp, { name: f.name, email: f.email, from_name: f.name, from_email: f.email, subject: f.subject || 'Message from portfolio', message: f.message }, { publicKey: pk })
       setStatus('ok')
       setF({ name: '', email: '', subject: '', message: '' })
     } catch { setStatus('error') }
   }
   const info = [
     ['Email', profile.email, `mailto:${profile.email}`],
-    ['Điện thoại', profile.phone, `tel:${profile.phone}`],
+    ['Phone', profile.phone, `tel:${profile.phone}`],
     ['GitHub', 'github.com/nhan12062004', profile.github],
     ['Website', 'nguyenducchinhnhan.id.vn', profile.website],
-    ['Địa chỉ', profile.location],
+    ['Location', profile.location],
   ]
   return (
     <div className="br-page">
       <h1 className="br-title" aria-label="Say hello!"><Split text="Say" /> <mark><Split text="hello!" delay={0.15} /></mark></h1>
-      <p className="br-lead">Bạn có dự án hoặc cơ hội hợp tác? Hãy điền form bên dưới, tôi sẽ phản hồi sớm.</p>
+      <p className="br-lead">Have a project or a collaboration in mind? Fill in the form below and I'll get back to you soon.</p>
 
       <form className="br-card br-form reveal" onSubmit={submit}>
         <div className="br-row">
-          <label>Họ và tên<input required value={f.name} onChange={set('name')} autoComplete="name" placeholder="Nguyễn Văn A" /></label>
-          <label>Email<input required type="email" value={f.email} onChange={set('email')} autoComplete="email" placeholder="ban@example.com" /></label>
+          <label>Full name<input required value={f.name} onChange={set('name')} autoComplete="name" placeholder="John Doe" /></label>
+          <label>Email<input required type="email" value={f.email} onChange={set('email')} autoComplete="email" placeholder="you@example.com" /></label>
         </div>
-        <label>Chủ đề<input value={f.subject} onChange={set('subject')} placeholder="Hợp tác dự án, tuyển dụng…" /></label>
-        <label>Nội dung<textarea required rows={6} value={f.message} onChange={set('message')} placeholder="Bạn muốn trao đổi điều gì?" /></label>
+        <label>Subject<input value={f.subject} onChange={set('subject')} placeholder="Project collaboration, hiring…" /></label>
+        <label>Message<textarea required rows={6} value={f.message} onChange={set('message')} placeholder="What would you like to talk about?" /></label>
         <div className="br-form-foot">
-          <button type="submit" className="br-btn pri big" disabled={status === 'sending'}>{status === 'sending' ? 'Đang gửi…' : 'Gửi tin nhắn ↗'}</button>
-          {status === 'ok' && <span className="br-sent" role="status">Đã gửi! Cảm ơn bạn, tôi sẽ phản hồi sớm.</span>}
-          {status === 'error' && <span className="br-sent err" role="alert">Gửi chưa được. Bạn thử lại hoặc email trực tiếp cho tôi nhé.</span>}
+          <button type="submit" className="br-btn pri big" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message ↗'}</button>
+          {status === 'ok' && <span className="br-sent" role="status">Sent! Thank you, I'll reply soon.</span>}
+          {status === 'error' && <span className="br-sent err" role="alert">Couldn't send. Please try again or email me directly.</span>}
         </div>
       </form>
+
+      <a className="br-card br-mail reveal" href={`mailto:${profile.email}`} data-cur="SAY HI">
+        <span>Prefer email?</span><b>{profile.email}</b><i>↗</i>
+      </a>
 
       <ul className="br-info reveal">
         {info.map(([l, t, h]) => (
@@ -242,8 +280,9 @@ export default function BrutalDesign() {
       {wipe > 0 && <Wipe key={wipe} label={label} />}
       <div className="br-cur" ref={cur} aria-hidden="true"><i /><b /></div>
       <Shapes />
+      <ScrollBar />
       <header className="br-nav">
-        <Link to="/" className="br-logo" data-cur="VỀ NHÀ">My Portfolio<span>!</span></Link>
+        <Link to="/" className="br-logo" data-cur="HOME">My Portfolio<span>!</span></Link>
         <nav>{nav.map(([to, l]) => <NavLink key={to} to={to} end className={({ isActive }) => 'br-btn nav' + (isActive ? ' on' : '')}>{l}</NavLink>)}</nav>
         <ModeToggle />
       </header>
@@ -257,8 +296,9 @@ export default function BrutalDesign() {
       </main>
       <footer className="br-foot">
         <span>© {now.getFullYear()} {profile.name}</span>
-        <span>Made with thick borders &amp; hard shadows ✱</span>
+        <span>Designed &amp; coded by {profile.name} ✱</span>
       </footer>
+      <ToTop />
     </div>
   )
 }

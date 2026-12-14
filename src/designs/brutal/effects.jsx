@@ -4,7 +4,7 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const fine = () => matchMedia('(pointer:fine)').matches
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
-/* ───────── 1. Preloader: 4 khối màu lấp màn hình rồi kéo lên ───────── */
+/* ───────── 1. Preloader: 4 color blocks fill the screen, then slide up ───────── */
 export function Boot({ onDone }) {
   const [n, setN] = useState(0)
   const [out, setOut] = useState(false)
@@ -30,7 +30,7 @@ export function Boot({ onDone }) {
   )
 }
 
-/* ───────── 2. Chuyển trang: sọc màu quét ngang ───────── */
+/* ───────── 2. Page transition: colored stripes sweep across ───────── */
 export function Wipe({ label }) {
   const [gone, setGone] = useState(false)
   useEffect(() => { const t = setTimeout(() => setGone(true), 1250); return () => clearTimeout(t) }, [])
@@ -43,7 +43,7 @@ export function Wipe({ label }) {
   )
 }
 
-/* ───────── 3. Chữ tách từng ký tự: nảy khi vào, nảy riêng khi rê chuột ───────── */
+/* ───────── 3. Per-letter text: bounces in, and each letter bounces on hover ───────── */
 export function Split({ text, delay = 0 }) {
   let k = 0
   return (
@@ -63,7 +63,7 @@ export function Split({ text, delay = 0 }) {
   )
 }
 
-/* ───────── 4. Số đếm tăng dần khi cuộn tới ───────── */
+/* ───────── 4. Counter that counts up when scrolled into view ───────── */
 export function CountUp({ to, from = 0, suffix = '' }) {
   const ref = useRef(null)
   const [v, setV] = useState(() => (reduced() ? to : from))
@@ -88,7 +88,7 @@ export function CountUp({ to, from = 0, suffix = '' }) {
   return <span ref={ref}>{v}{suffix}</span>
 }
 
-/* ───────── 5. Dải tape: tốc độ & chiều chạy theo vận tốc và hướng cuộn ───────── */
+/* ───────── 5. Tape strip: speed & direction follow scroll velocity and direction ───────── */
 export function Tape({ items, rev }) {
   const track = useRef(null)
   const row = [...items, ...items]
@@ -121,13 +121,13 @@ export function Tape({ items, rev }) {
     return () => { cancelAnimationFrame(raf); ro.disconnect(); wrap.removeEventListener('pointerenter', on); wrap.removeEventListener('pointerleave', off) }
   }, [rev])
   return (
-    <div className={'br-tape' + (rev ? ' rev' : '')} data-cur="VÈO" aria-hidden="true">
+    <div className={'br-tape' + (rev ? ' rev' : '')} data-cur="WHOOSH" aria-hidden="true">
       <div className="br-track" ref={track}>{row.map((t, i) => <span key={i}>{t}<b>✱</b></span>)}</div>
     </div>
   )
 }
 
-/* ───────── 6. Hình khối nền kéo-thả, văng và nảy, né con trỏ ───────── */
+/* ───────── 6. Draggable background shapes: fling, bounce, dodge the cursor ───────── */
 const SHAPES = [
   { c: 's1', w: 92, fx: 0.93, fy: 0.3, svg: <polygon points="50,2 61,35 96,35 68,56 79,90 50,70 21,90 32,56 4,35 39,35" /> },
   { c: 's2', w: 70, fx: 0.02, fy: 0.62, svg: <circle cx="50" cy="50" r="42" /> },
@@ -168,7 +168,7 @@ export function Shapes() {
         if (!el) return
         s.t += dt
         if (!s.drag) {
-          // né con trỏ
+          // dodge the cursor
           const cx = s.x + s.w / 2, cy = s.y + s.h / 2, dx = cx - mouse.x, dy = cy - mouse.y, d = Math.hypot(dx, dy)
           if (d < 130 && d > 1) { const f = (1 - d / 130) * 900 * dt; s.vx += (dx / d) * f; s.vy += (dy / d) * f }
           s.vx += Math.sin(s.t * 0.7 + i) * 14 * dt; s.vy += Math.cos(s.t * 0.6 + i * 2) * 14 * dt
@@ -189,14 +189,14 @@ export function Shapes() {
   return (
     <div className="br-shapes" aria-hidden="true">
       {SHAPES.map((s, i) => (
-        <svg key={s.c} ref={(el) => (refs.current[i] = el)} className={'sh ' + s.c} data-cur="KÉO" viewBox={s.vb || '0 0 100 100'}
+        <svg key={s.c} ref={(el) => (refs.current[i] = el)} className={'sh ' + s.c} data-cur="DRAG" viewBox={s.vb || '0 0 100 100'}
           style={{ left: 0, top: 0, width: s.w, transform: `translate3d(${s.fx * 100}vw,${s.fy * 100}vh,0)` }}>{s.svg}</svg>
       ))}
     </div>
   )
 }
 
-/* ───────── 7. Confetti hình khối ───────── */
+/* ───────── 7. Shape confetti ───────── */
 function confetti(root, x, y) {
   const cs = getComputedStyle(root)
   const cols = ['--accent', '--a2', '--a3', '--a4'].map((v) => cs.getPropertyValue(v).trim() || '#ffdd33')
@@ -218,7 +218,7 @@ function confetti(root, x, y) {
   }
 }
 
-/* ───────── 8-10. Con trỏ khối, nút từ tính, thẻ nghiêng + bóng đổi hướng, confetti khi bấm ───────── */
+/* ───────── 8-10. Block cursor, magnetic buttons, tilt cards + directional shadow, click confetti ───────── */
 export function useFX(rootRef, curRef) {
   useEffect(() => {
     const root = rootRef.current, cur = curRef.current
@@ -248,14 +248,14 @@ export function useFX(rootRef, curRef) {
       if (!t?.closest) return
       const over = t.closest('.styleswitch')
       cur.classList.toggle('off', !!over)
-      // nhãn con trỏ
+      // cursor label
       let l = ''
       const d = t.closest('[data-cur]')
       if (d) l = d.getAttribute('data-cur')
-      else if (t.closest('a[href]')) l = 'MỞ'
-      else if (t.closest('button')) l = 'BẤM'
+      else if (t.closest('a[href]')) l = 'OPEN'
+      else if (t.closest('button')) l = 'CLICK'
       if (l !== label) { label = l; lab.textContent = l; cur.classList.toggle('lab', !!l); if (l) { lab.style.animation = 'none'; void lab.offsetWidth; lab.style.animation = '' } }
-      // thẻ nghiêng
+      // tilt cards
       const card = t.closest('[data-tilt]')
       if (card !== tiltEl) { if (tiltEl) resetTilt(tiltEl); tiltEl = card }
       if (card) {
@@ -265,7 +265,7 @@ export function useFX(rootRef, curRef) {
         card.style.setProperty('--sx', (13 + (0.5 - px) * 24).toFixed(1) + 'px')
         card.style.setProperty('--sy', (13 + (0.5 - py) * 24).toFixed(1) + 'px')
       }
-      // nút từ tính
+      // magnetic buttons
       const list = root.querySelectorAll('.br-btn,.br .mode,.br-logo')
       const reads = []
       list.forEach((el) => {
@@ -299,4 +299,84 @@ export function useFX(rootRef, curRef) {
       mags.forEach((_, el) => { el.style.translate = '' }); if (tiltEl) resetTilt(tiltEl)
     }
   }, [])
+}
+
+/* ───────── 11. Scroll progress bar (top of the page) ───────── */
+export function ScrollBar() {
+  const bar = useRef(null)
+  useEffect(() => {
+    const el = bar.current
+    let raf
+    const upd = () => {
+      raf = 0
+      const max = document.documentElement.scrollHeight - innerHeight
+      el.style.transform = `scaleX(${max > 0 ? clamp(scrollY / max, 0, 1) : 0})`
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(upd) }
+    upd()
+    addEventListener('scroll', on, { passive: true }); addEventListener('resize', on)
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', on); removeEventListener('resize', on) }
+  }, [])
+  return <div className="br-prog" aria-hidden="true"><i ref={bar} /></div>
+}
+
+/* ───────── 12. Typewriter: types and erases a list of phrases ───────── */
+export function Typer({ words }) {
+  const [txt, setTxt] = useState(() => (reduced() ? words[0] : ''))
+  useEffect(() => {
+    if (reduced()) return
+    let w = 0, c = 0, del = false, t
+    const step = () => {
+      const word = words[w]
+      c += del ? -1 : 1
+      setTxt(word.slice(0, c))
+      let wait = del ? 28 : 70
+      if (!del && c === word.length) { del = true; wait = 1500 }
+      else if (del && c === 0) { del = false; w = (w + 1) % words.length; wait = 350 }
+      t = setTimeout(step, wait)
+    }
+    t = setTimeout(step, 900)
+    return () => clearTimeout(t)
+  }, [words])
+  return <span className="br-typer">{txt}<i /></span>
+}
+
+/* ───────── 13. Rotating text badge (SVG textPath) ───────── */
+export function SpinBadge({ text, center }) {
+  return (
+    <div className="br-badge" aria-hidden="true">
+      <svg viewBox="0 0 120 120" className="ring">
+        <defs><path id="br-circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
+        <text><textPath href="#br-circ" textLength="283">{text}</textPath></text>
+      </svg>
+      <b>{center}</b>
+    </div>
+  )
+}
+
+/* ───────── 14. Back-to-top button: appears after scrolling ───────── */
+export function ToTop() {
+  const [show, setShow] = useState(false)
+  useEffect(() => {
+    const on = () => setShow(scrollY > 600)
+    on(); addEventListener('scroll', on, { passive: true })
+    return () => removeEventListener('scroll', on)
+  }, [])
+  return (
+    <button type="button" className={'br-top br-btn' + (show ? ' on' : '')} aria-label="Back to top" data-cur="TOP"
+      onClick={() => scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })}>↑</button>
+  )
+}
+
+/* ───────── 15. Copy-to-clipboard button with feedback ───────── */
+export function CopyBtn({ text, className = '', children }) {
+  const [done, setDone] = useState(false)
+  const copy = async (e) => {
+    e.preventDefault(); e.stopPropagation()
+    try { await navigator.clipboard.writeText(text) } catch {
+      const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy') } catch {} t.remove()
+    }
+    setDone(true); setTimeout(() => setDone(false), 1800)
+  }
+  return <button type="button" className={className} onClick={copy} data-confetti>{done ? 'Copied ✓' : children}</button>
 }

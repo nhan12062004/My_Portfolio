@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
-// Gắn thuộc tính data-in cho mọi phần tử .reveal khi cuộn tới.
-// Dùng data-attribute (không dùng class) để React render lại không xoá mất trạng thái.
+// Sets the data-in attribute on every .reveal element when scrolled into view.
+// Uses a data attribute (not a class) so React re-renders do not wipe the state.
 export default function useReveal(dep) {
   useEffect(() => {
     const els = document.querySelectorAll('.reveal:not([data-in])')

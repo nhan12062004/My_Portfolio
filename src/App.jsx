@@ -1,7 +1,7 @@
 import { useStyle } from './context/StyleContext.jsx'
 import BrutalDesign from './designs/brutal/Design.jsx'
-// Đang ẩn Cyber và Glass (file vẫn còn trong src/designs/). Để bật lại: import Design, thêm vào `designs`,
-// thêm vào registry.js và index.html, rồi render lại <StyleSwitcher /> từ './components/StyleSwitcher.jsx'.
+// Cyber and Glass are hidden (files remain in src/designs/). To re-enable: import the Design, add it to `designs`,
+// add it to registry.js and index.html, then render <StyleSwitcher /> from './components/StyleSwitcher.jsx' again.
 
 const designs = { brutal: BrutalDesign }
 
