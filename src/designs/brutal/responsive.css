@@ -1,0 +1,273 @@
+/* =====================================================================
+   Mobile + tablet layer for the Brutal design (loaded AFTER brutal.css).
+   Works by viewport width / input type, not by device name, so it covers
+   every iPhone, Android phone, foldable, iPad and Android tablet:
+
+   ≤ 340   Galaxy Z Fold cover (280), iPhone SE 1 (320), small Androids
+   ≤ 480   iPhone 12-16 (375-430), Pixel, Galaxy S/A series (360-412)
+   ≤ 640   all phones in portrait  → bottom tab bar
+   641-1024 tablets: Galaxy Tab (600-800), iPad mini (744), iPad / Air / Pro 11" (810-834), iPad Pro 12.9" (1024)
+   short landscape phones (height ≤ 500)
+   (hover:none) touch screens → no sticky hover states
+   ===================================================================== */
+
+:root { --tab-h:68px; --sa-t:env(safe-area-inset-top,0px); --sa-r:env(safe-area-inset-right,0px); --sa-b:env(safe-area-inset-bottom,0px); --sa-l:env(safe-area-inset-left,0px); }
+
+/* ---------- all screens: platform quirks ---------- */
+html[data-mode='light'] { color-scheme:light; } html[data-mode='dark'] { color-scheme:dark; }   /* native scrollbars / form controls follow the site toggle */
+html { -webkit-text-size-adjust:100%; text-size-adjust:100%; -webkit-tap-highlight-color:transparent; }
+[data-style='brutal'] body { min-height:100vh; min-height:100dvh; }
+.br { min-height:100vh; min-height:100dvh; }
+.br a, .br button, .br input, .br textarea, .br label { touch-action:manipulation; }   /* no 300ms delay / double-tap zoom */
+.br img { max-width:100%; }
+.br-btn.nav .ico { display:none; }
+
+/* the original auto-fit grids overflow narrow screens: a min size must never exceed the container */
+.br-blocks { grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); }
+.br-grid { grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); }
+
+/* notch / Dynamic Island / rounded corners / landscape cutouts */
+.br-nav  { padding-left:max(clamp(16px,4vw,40px),var(--sa-l)); padding-right:max(clamp(16px,4vw,40px),var(--sa-r)); padding-top:max(14px,var(--sa-t)); }
+.br-main { padding-left:max(clamp(16px,4vw,40px),var(--sa-l)); padding-right:max(clamp(16px,4vw,40px),var(--sa-r)); }
+.br-foot { padding-left:max(clamp(16px,4vw,40px),var(--sa-l)); padding-right:max(clamp(16px,4vw,40px),var(--sa-r)); padding-bottom:max(20px,var(--sa-b)); }
+.br-top  { right:max(22px,calc(var(--sa-r) + 14px)); bottom:max(22px,calc(var(--sa-b) + 14px)); }
+
+/* old browsers without color-mix(): keep dots + dashed lines */
+@supports not (color:color-mix(in srgb,red,blue)) {
+  [data-style='brutal'] body { background-image:radial-gradient(rgba(128,128,128,.4) 1.4px,transparent 1.6px); }
+  .br-info li { border-bottom:2px dashed var(--muted); }
+}
+
+/* ---------- touch screens: remove hover states that "stick" after a tap ---------- */
+@media (hover:none) {
+  .br-btn:hover:not(:active) { transform:none; box-shadow:4px 4px 0 var(--sh); }
+  .br-btn.sm:hover:not(:active) { box-shadow:3px 3px 0 var(--sh); }
+  .br-btn.big:hover:not(:active) { box-shadow:6px 6px 0 var(--sh); }
+  .br .mode:hover { transform:none; box-shadow:4px 4px 0 var(--sh); }
+  .br-logo:hover, .br-logo:hover span { transform:rotate(-3deg); }
+  .br-block:hover, .br-proj:hover, .br-stat:hover { scale:1; }
+  .br-entry:hover { transform:none; box-shadow:8px 8px 0 var(--sh); }
+  .br-ch:hover { animation:none; }
+  .mode:hover svg { transform:none; }
+  .br-info a:hover { background:none; color:inherit; }
+  .br-btn:active { transition-duration:.05s; }
+  /* finger-sized targets */
+  .br-btn { min-height:44px; }
+  .br-btn.sm { min-height:42px; }
+  .br .mode { min-height:44px; }
+}
+
+/* =====================================================================
+   TABLET  641 – 1024   (iPad mini/Air/Pro, Galaxy Tab, Fold unfolded…)
+   ===================================================================== */
+@media (min-width:641px) and (max-width:1024px) {
+  .br-main { max-width:960px; }
+  .br-hero { padding-top:clamp(32px,5vw,56px); }
+  .br-name { padding:clamp(24px,3.6vw,40px); }
+  .br-name h1 { font-size:clamp(2.4rem,7vw,4.4rem); }
+  .br-badge { right:-12px; top:-26px; width:96px; height:96px; }
+  .br-lead { font-size:1.1rem; }
+  .br-h2 { font-size:clamp(1.9rem,5vw,3rem); margin-bottom:26px; }
+  .br-title { font-size:clamp(3rem,10vw,6.5rem); }
+  .br-nav { gap:12px; }
+  .br-btn.nav { padding:9px 16px; }
+  /* 3 link cards in a row, not 2 + 1 orphan */
+  .br-blocks:has(> .link) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .br-blocks { gap:18px; }
+  .br-block h3 { font-size:clamp(1.05rem,2.4vw,1.3rem); }
+  .br-block.link { padding:18px; }
+  .br-block.link h3 { font-size:clamp(.86rem,1.8vw,1.15rem); letter-spacing:-.02em; }   /* keeps the e-mail address on one line */
+  .br-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+  .br-stats { grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+  .br-stat { padding:18px 16px; }
+  .br-stat b { font-size:clamp(2.2rem,6vw,3.4rem); }
+  .br-stat > span { font-size:.72rem; }
+  .br-form { max-width:none; }
+  .br-info { max-width:none; }
+  .br-cta h2 { font-size:clamp(2rem,5.6vw,3.4rem); }
+  .br-top { bottom:max(22px,calc(var(--sa-b) + 14px)); }
+}
+/* tablet portrait / phablet: keep the hero two-column (name + photo), as long as there is room */
+@media (min-width:700px) and (max-width:860px) {
+  .br-hero { grid-template-columns:1.5fr 1fr; }
+  .br-photo { max-width:none; justify-self:stretch; }
+  .br-name h1 { font-size:clamp(2.2rem,6.2vw,3.2rem); }
+}
+@media (min-width:641px) and (max-width:699px) {
+  .br-photo { max-width:320px; }
+  .br-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+/* iPad Pro 12.9" portrait / small laptops: just a little tighter than desktop */
+@media (min-width:1025px) and (max-width:1180px) {
+  .br-name h1 { font-size:clamp(3rem,5.6vw,4.6rem); }
+}
+
+/* =====================================================================
+   PHONES  ≤ 640   → bottom tab bar (iOS / Android app feel)
+   ===================================================================== */
+@media (max-width:640px) {
+  body, [data-style='brutal'] body { font-size:16px; }
+
+  /* compact top bar: logo + theme toggle */
+  .br-nav { position:sticky; top:0; justify-content:space-between; flex-wrap:nowrap; gap:12px; padding-top:max(10px,var(--sa-t)); padding-bottom:10px; border-bottom-width:3px; }
+  .br-logo { font-size:1.15rem; box-shadow:3px 3px 0 var(--sh); }
+  .br .mode { width:44px; height:44px; box-shadow:3px 3px 0 var(--sh); }
+  .br .mode svg { width:22px; height:22px; }
+
+  /* the 4 page links move into a fixed tab bar */
+  .br-nav nav { position:fixed; left:0; right:0; bottom:0; z-index:55; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;
+    padding:9px max(12px,var(--sa-r)) max(9px,var(--sa-b)) max(12px,var(--sa-l)); background:var(--bg); border-top:3px solid var(--line); }
+  .br-btn.nav { flex-direction:column; justify-content:center; gap:3px; min-height:50px; padding:6px 2px; font-size:.74rem; line-height:1.1; box-shadow:3px 3px 0 var(--sh); letter-spacing:-.01em; }
+  .br-btn.nav .ico { display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+  .br-btn.nav.on { box-shadow:0 0 0 var(--sh); transform:translate(3px,3px); }
+  .br-btn.nav:active { transform:translate(3px,3px); box-shadow:0 0 0 var(--sh); }
+  .br-foot { padding-bottom:calc(20px + var(--tab-h) + var(--sa-b)); }
+  .br-top { bottom:calc(var(--tab-h) + var(--sa-b) + 14px); right:max(14px,calc(var(--sa-r) + 10px)); width:46px; height:46px; }
+  .br-main { padding-left:max(16px,var(--sa-l)); padding-right:max(16px,var(--sa-r)); }
+
+  /* lighter hard-shadows so they don't hit the screen edge */
+  .br-card { box-shadow:5px 5px 0 var(--sh); }
+  .br-block { box-shadow:var(--sx,4px) var(--sy,4px) 0 var(--sh); padding:18px; }
+  .br-proj  { box-shadow:var(--sx,5px) var(--sy,5px) 0 var(--sh); }
+  .br-stat  { box-shadow:var(--sx,4px) var(--sy,4px) 0 var(--sh); padding:14px 14px 12px; }
+  .br-photo { box-shadow:var(--sx,5px) var(--sy,5px) 0 var(--sh); }
+  .br-btn { box-shadow:3px 3px 0 var(--sh); }
+  .br-btn.big { padding:14px 22px; font-size:1.05rem; box-shadow:4px 4px 0 var(--sh); }
+  .br-entry:hover { box-shadow:5px 5px 0 var(--sh); }
+
+  /* hero */
+  .br-hero { padding:28px 0 22px; gap:26px; }
+  .br-name { padding:30px 18px 28px; }
+  .br-name h1 { font-size:clamp(1.9rem,10.4vw,3.2rem); line-height:1; }
+  .br-sticker { font-size:.7rem; padding:3px 9px; box-shadow:2px 2px 0 var(--sh); }
+  .br-sticker.s1 { top:-15px; left:14px; } .br-sticker.s2 { bottom:-16px; right:14px; }
+  .br-avail { font-size:.7rem; padding:3px 10px; margin-top:16px; }
+  .br-role { font-size:.85rem; margin-top:12px; }
+  .br-bio { font-size:1rem; }
+  .br-name .br-actions, .br-actions { gap:12px; }
+  .br-name .br-actions { margin-top:20px; }
+  .br-actions .br-btn { flex:1 1 140px; justify-content:center; }
+  .br-photo { width:min(76vw,290px); max-width:none; justify-self:center; padding:10px; }
+  .br-photo figcaption { font-size:.7rem; margin-top:8px; }
+  .br-badge { right:-12px; top:-24px; width:82px; height:82px; box-shadow:3px 3px 0 var(--sh); }
+  .br-badge text { font-size:12.5px; }
+  .br-badge b { font-size:1.5rem; }
+
+  /* tape + stats */
+  .br-tape { margin-block:24px; box-shadow:0 4px 0 var(--sh); }
+  .br-track span { font-size:.9rem; padding:9px 16px; gap:30px; }
+  .br-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+  .br-stat b { font-size:clamp(2.2rem,12vw,3rem); }
+  .br-stat > span { font-size:.7rem; }
+  section.br-stats { margin-top:30px; }
+
+  /* sections */
+  .br-sec { padding-top:44px; }
+  .br-h2 { font-size:clamp(1.7rem,8.6vw,2.4rem); margin-bottom:22px; gap:10px; }
+  .br-count { font-size:.78rem; padding:1px 8px; box-shadow:2px 2px 0 var(--sh); }
+  .br-sechead { align-items:center; gap:0 12px; }
+  .br-sechead .br-h2 { margin-bottom:22px; }
+  .br-sechead .br-btn { margin:0 0 22px; }
+  .br-blocks { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .br-block h3 { font-size:1.15rem; }
+  .br-chips span { font-size:.7rem; padding:2px 8px; }
+
+  /* CTA */
+  .br-cta { padding:30px 18px; gap:22px; }
+  .br-cta h2 { font-size:clamp(1.7rem,8.6vw,2.4rem); }
+  .br-cta .br-actions { width:100%; flex-direction:column; }
+  .br-cta .br-btn { width:100%; justify-content:center; text-align:center; }
+  .br-cta::before, .br-cta::after { font-size:6rem; }
+
+  /* sub pages */
+  .br-page { padding:28px 0 36px; }
+  .br-title { font-size:clamp(2.4rem,13.4vw,4.2rem); margin-bottom:16px; }
+  .br-lead { font-size:1.02rem; }
+  .br-page .br-h2 { margin-top:42px; }
+  .br-stack { padding-left:30px; gap:20px; }
+  .br-stack::before { left:8px; width:5px; }
+  .br-stack > .br-entry::before { left:-30px; top:24px; width:19px; height:19px; box-shadow:2px 2px 0 var(--sh); }
+  .br-stack > .br-entry::after { left:-12px; top:31px; width:12px; }
+  .br-entry { padding:18px; }
+  .br-entry h3 { font-size:1.2rem; }
+  .br-entry ul { padding-left:18px; }
+  .br-cert { flex-direction:column; gap:4px; padding:16px 18px; font-size:1rem; }
+
+  /* projects */
+  .br-filter { flex-wrap:nowrap; overflow-x:auto; gap:10px; margin:24px calc(-1 * max(16px,var(--sa-l))) 0 calc(-1 * max(16px,var(--sa-r))); padding:4px max(16px,var(--sa-r)) 10px max(16px,var(--sa-l));
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; scrollbar-width:none; }
+  .br-filter::-webkit-scrollbar { display:none; }
+  .br-filter .br-btn { flex:none; scroll-snap-align:start; }
+  .br-grid { grid-template-columns:minmax(0,1fr); gap:22px; margin-top:16px; }
+  .br-proj h3 { font-size:1.45rem; padding:16px 16px 0; }
+  .br-proj p { padding:8px 16px; }
+  .br-proj .br-chips { padding:0 16px; }
+  .br-proj .br-links { padding:14px 16px 18px; min-height:0; }
+  .br-proj-top { padding:8px 16px; }
+
+  /* contact */
+  .br-form { padding:20px 16px; gap:18px; margin-top:26px; }
+  .br-form .br-row { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .br-form input, .br-form textarea { font-size:16px; padding:13px 14px; }   /* 16px = iOS Safari will not zoom on focus */
+  .br-form textarea { min-height:140px; }
+  .br-form-foot { flex-direction:column; align-items:stretch; gap:14px; }
+  .br-form-foot .br-btn { width:100%; justify-content:center; }
+  .br-sent { text-align:center; }
+  .br-info li { flex-direction:column; gap:2px; padding:10px 0; }
+  .br-info li span { flex:none; }
+
+  /* preloader / page wipe */
+  .br-boot-box { padding:20px 22px; width:min(86vw,360px); }
+  .br-boot-box b { font-size:clamp(1.5rem,8vw,2.4rem); text-align:center; }
+  .br-wipe b { box-shadow:5px 5px 0 var(--sh); font-size:clamp(2rem,12vw,3.4rem); }
+
+  .br-foot { font-size:.72rem; }
+}
+
+/* =====================================================================
+   SMALL PHONES  ≤ 380  (iPhone SE / mini, Galaxy A0x, Fold cover…)
+   ===================================================================== */
+@media (max-width:380px) {
+  .br-nav { padding-left:max(12px,var(--sa-l)); padding-right:max(12px,var(--sa-r)); }
+  .br-main { padding-left:max(12px,var(--sa-l)); padding-right:max(12px,var(--sa-r)); }
+  .br-nav nav { gap:6px; padding-left:max(8px,var(--sa-l)); padding-right:max(8px,var(--sa-r)); }
+  .br-btn.nav { font-size:.7rem; }
+  .br-name { padding:28px 14px 26px; }
+  .br-name h1 { font-size:clamp(1.7rem,10vw,2.2rem); }
+  .br-stat b { font-size:2.1rem; }
+  .br-stats { gap:12px; }
+  .br-form { padding:18px 14px; }
+  .br-filter { margin-left:-12px; margin-right:-12px; padding-left:12px; padding-right:12px; }
+}
+@media (max-width:340px) {
+  .br-logo { font-size:1rem; }
+  .br-btn { padding:9px 14px; font-size:.88rem; }
+  .br-btn.nav { font-size:.64rem; padding-left:0; padding-right:0; }
+  .br-btn.nav .ico { width:18px; height:18px; }
+  .br-name h1 { font-size:1.6rem; }
+  .br-title { font-size:2.2rem; }
+  .br-h2, .br-cta h2 { font-size:1.55rem; }
+  .br-photo { width:min(70vw,240px); }
+  .br-badge { width:70px; height:70px; right:-8px; }
+  .br-stats { grid-template-columns:minmax(0,1fr); }
+}
+
+/* =====================================================================
+   SHORT LANDSCAPE PHONES (iPhone / Android on their side): save height
+   ===================================================================== */
+@media (orientation:landscape) and (max-height:500px) {
+  .br-nav { position:static; padding-top:max(8px,var(--sa-t)); padding-bottom:8px; }
+  .br-btn.nav { padding:6px 14px; }
+  .br-hero { padding:22px 0 18px; }
+  .br-title { font-size:clamp(2.4rem,8vw,4.5rem); }
+  .br-sec { padding-top:40px; }
+  .br-photo { max-width:230px; }
+  .br-top { bottom:max(14px,var(--sa-b)); }
+}
+/* landscape phones wider than 640: the 2-col hero needs a smaller headline */
+@media (orientation:landscape) and (max-height:500px) and (min-width:641px) {
+  .br-name h1 { font-size:clamp(2rem,5.4vw,3.4rem); }
+  .br-hero { grid-template-columns:1.6fr 1fr; }
+  .br-blocks:has(> .link) { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .br-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}

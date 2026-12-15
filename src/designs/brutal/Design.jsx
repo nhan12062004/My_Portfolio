@@ -6,8 +6,16 @@ import ModeToggle from '../../components/ModeToggle.jsx'
 import useReveal from '../../hooks/useReveal.js'
 import { Boot, Wipe, Split, CountUp, Tape, Shapes, ScrollBar, Typer, SpinBadge, ToTop, CopyBtn, useFX } from './effects.jsx'
 import './brutal.css'
+import './responsive.css'
 
 const nav = [['/', 'Home'], ['/about', 'About'], ['/projects', 'Projects'], ['/contact', 'Contact']]
+// Icons are only shown in the mobile bottom tab bar (hidden on tablet/desktop via CSS)
+const navIcon = {
+  '/': <path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  '/about': <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></>,
+  '/projects': <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  '/contact': <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
+}
 const allSkills = skills.flatMap((s) => s.items)
 
 function Head({ children, tag }) {
@@ -279,7 +287,13 @@ export default function BrutalDesign() {
       <ScrollBar />
       <header className="br-nav">
         <Link to="/" className="br-logo" data-cur="HOME">My Portfolio<span>!</span></Link>
-        <nav>{nav.map(([to, l]) => <NavLink key={to} to={to} end className={({ isActive }) => 'br-btn nav' + (isActive ? ' on' : '')}>{l}</NavLink>)}</nav>
+        <nav aria-label="Main">
+          {nav.map(([to, l]) => (
+            <NavLink key={to} to={to} end className={({ isActive }) => 'br-btn nav' + (isActive ? ' on' : '')}>
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">{navIcon[to]}</svg><span>{l}</span>
+            </NavLink>
+          ))}
+        </nav>
         <ModeToggle />
       </header>
       <main key={pathname} className="br-main">
