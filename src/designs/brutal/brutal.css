@@ -107,12 +107,6 @@
 .br-entry em { font-style:normal; font-family:var(--m); font-size:.85rem; font-weight:700; text-transform:uppercase; display:block; margin-bottom:10px; opacity:.8; }
 .br-entry ul { padding-left:20px; } .br-entry li { margin-bottom:5px; }
 .br-cert { padding:20px 26px; display:flex; justify-content:space-between; gap:12px; background:var(--a2); color:var(--ink); font-size:1.15rem; }
-.br-mail { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:clamp(22px,4vw,44px); margin-top:34px; background:var(--accent); color:var(--ink); transition:transform .18s var(--ease), box-shadow .18s; }
-.br-mail:hover { transform:translate(-4px,-5px) rotate(-.8deg); box-shadow:13px 13px 0 var(--sh); }
-.br-mail span { font-family:var(--m); font-weight:700; text-transform:uppercase; font-size:.85rem; background:var(--ink); color:#fff; padding:2px 10px; }
-.br-mail b { font-size:clamp(1.4rem,4.6vw,3.4rem); letter-spacing:-.02em; overflow-wrap:anywhere; flex:1; }
-.br-mail i { font-style:normal; font-size:2.6rem; font-weight:700; transition:transform .3s var(--ease); }
-.br-mail:hover i { transform:translate(6px,-6px) rotate(8deg); }
 
 .br-foot { position:relative; z-index:2; margin-top:40px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:20px clamp(16px,4vw,40px); border-top:3px solid var(--line); background:var(--fg); color:var(--bg); font-family:var(--m); font-size:.8rem; text-transform:uppercase; font-weight:700; }
 
@@ -187,7 +181,7 @@
 @keyframes br-spin { to { transform:rotate(360deg); } }
 
 /* Link cards sit on bright backgrounds → always use dark text (the `a{color:inherit}` rule used to override it and turn text white in dark mode) */
-[data-style='brutal'] .br-mail, [data-style='brutal'] .br-block.link, [data-style='brutal'] .br-block { color:var(--ink); }
+[data-style='brutal'] .br-block.link, [data-style='brutal'] .br-block { color:var(--ink); }
 .br-block.link h3 { font-size:clamp(.98rem,1.5vw,1.15rem); }
 
 

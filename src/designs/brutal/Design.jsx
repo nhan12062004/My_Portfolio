@@ -29,11 +29,11 @@ function ProjectCard({ p, i }) {
   )
 }
 
-// Avatar: put the file at public/avatar.jpg; without it, an initials placeholder is shown
+// Avatar: put the file at public/images/avatar.jpg; without it, an initials placeholder is shown
 function Photo() {
   const [ok, setOk] = useState(true)
   return ok
-    ? <img src="/avatar.jpg" alt={profile.name} onError={() => setOk(false)} />
+    ? <img src="/images/avatar.jpg" alt={profile.name} onError={() => setOk(false)} />
     : <div className="br-ph" aria-label={profile.name}>CN</div>
 }
 
@@ -239,10 +239,6 @@ function Contact() {
           {status === 'error' && <span className="br-sent err" role="alert">Couldn't send. Please try again or email me directly.</span>}
         </div>
       </form>
-
-      <a className="br-card br-mail reveal" href={`mailto:${profile.email}`} data-cur="SAY HI">
-        <span>Prefer email?</span><b>{profile.email}</b><i>↗</i>
-      </a>
 
       <ul className="br-info reveal">
         {info.map(([l, t, h]) => (
